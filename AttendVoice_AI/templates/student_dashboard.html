@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AttendVoice AI - Student Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #202b3c;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px #00000008;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+            color: #2457df;
+        }
+
+        .brand span {
+            color: #202b3c;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #718096;
+        }
+
+        .login-card,
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 5px 25px #172b4d0c;
+        }
+
+        .login-card {
+            max-width: 420px;
+            margin: 35px auto;
+        }
+
+        .login-card h2 {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce3ef;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            border: none;
+            background: #2457df;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #1744bb;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .login-card button {
+            width: 100%;
+        }
+
+        .profile-card {
+            display: none;
+        }
+
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding-bottom: 28px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .profile-photo {
+            width: 145px;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #e6edff;
+            background: #edf2ff;
+        }
+
+        .profile-name h2 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            display: inline-block;
+            background: #e5f8ed;
+            color: #168347;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .details-title {
+            margin: 28px 0 20px;
+            font-size: 19px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .detail {
+            background: #f7f9fd;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .detail p {
+            color: #778399;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .detail h3 {
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #d04444;
+        }
+
+        .success-message {
+            color: #168347;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .logout-button {
+            background: #e9efff;
+            color: #2457df;
+            margin-top: 0;
+        }
+
+        .logout-button:hover {
+            background: #dce6ff;
+        }
+
+        @media(max-width: 600px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+
+            .navbar {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body data-student-id="{{ student_id }}">
+
+    <nav class="navbar">
+        <div class="brand">
+            AttendVoice <span>AI</span>
+        </div>
+
+        <div>Student Management System</div>
+    </nav>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>Student Profile</h1>
+            <p>Student identity and academic information</p>
+        </div>
+
+        <!-- Admin Login -->
+
+        <section class="login-card" id="loginCard">
+
+            <h2>Admin Login</h2>
+
+            <form id="loginForm">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    required
+                    placeholder="Enter admin email"
+                    autocomplete="username"
+                >
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    required
+                    placeholder="Enter admin password"
+                    autocomplete="current-password"
+                >
+
+                <button type="submit" id="loginButton">
+                    Login & View Profile
+                </button>
+
+                <p class="message" id="loginMessage" role="alert"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Student Profile -->
+
+        <section class="profile-card" id="profileCard">
+
+            <div class="profile-top">
+
+                <img
+                    id="studentPhoto"
+                    class="profile-photo"
+                    alt="Student photograph"
+                >
+
+                <div class="profile-name">
+
+                    <h2 id="studentName">Loading...</h2>
+
+                    <p id="studentRoll"></p>
+
+                    <br>
+
+                    <span class="status" id="studentStatus">
+                        ACTIVE
+                    </span>
+
+                </div>
+
+            </div>
+
+            <h3 class="details-title">
+                Personal & Academic Information
+            </h3>
+
+            <div class="details-grid">
+
+                <div class="detail">
+                    <p>Student ID</p>
+                    <h3 id="studentId">-</h3>
+                </div>
+
+                <div class="detail">
+                    <p>College Roll Number</p>
+                    <h3 id="rollNumber">-</h3>
+                </div>
+
+                <div class="detail">
+                    <p>Enrollment Number</p>
+                    <h3 id="enrollment">-</h3>
+                </div>
+
+                <div class="detail">
+                    <p>Email Address</p>
+                    <h3 id="studentEmail">-</h3>
+                </div>
+
+                <div class="detail">
+                    <p>Mobile Number</p>
+                    <h3 id="studentMobile">-</h3>
+                </div>
+
+                <div class="detail">
+                    <p>Academic Class ID</p>
+                    <h3 id="academicClass">-</h3>
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                Logout
+            </button>
+
+        </section>
+
+        <p class="message" id="profileMessage" role="status"></p>
+
+    </main>
+
+    <script>
+        "use strict";
+
+        // Get student ID from Flask-rendered HTML
+        const studentId = Number(
+            document.body.dataset.studentId
+        );
+
+        // HTML elements
+        const loginForm = document.getElementById("loginForm");
+        const loginCard = document.getElementById("loginCard");
+        const profileCard = document.getElementById("profileCard");
+
+        const loginMessage = document.getElementById("loginMessage");
+        const profileMessage = document.getElementById("profileMessage");
+
+        const loginButton = document.getElementById("loginButton");
+        const logoutButton = document.getElementById("logoutButton");
+
+        // Check student ID
+        if (!Number.isInteger(studentId) || studentId <= 0) {
+            loginMessage.textContent = "Invalid student ID.";
+            loginButton.disabled = true;
+        }
+
+        // Admin Login
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            loginMessage.textContent = "Checking login...";
+            loginButton.disabled = true;
+
+            try {
+
+                const response = await fetch("/api/auth/login", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message || "Login failed."
+                    );
+                }
+
+                document.getElementById("password").value = "";
+
+                loginMessage.textContent = "";
+
+                await loadStudentProfile();
+
+            } catch (error) {
+
+                loginMessage.textContent =
+                    error.message || "Something went wrong.";
+
+            } finally {
+
+                loginButton.disabled = false;
+
+            }
+
+        });
+
+        // Load Student Profile
+        async function loadStudentProfile() {
+
+            profileMessage.textContent = "Loading student profile...";
+
+            try {
+
+                const response = await fetch(
+                    "/api/students/" + studentId,
+                    {
+                        method: "GET",
+                        credentials: "same-origin"
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message || "Profile loading failed."
+                    );
+                }
+
+                if (!result.student) {
+                    throw new Error("Student information not found.");
+                }
+
+                const student = result.student;
+
+                // Fill student information
+                document.getElementById("studentName").textContent =
+                    student.full_name || "Not available";
+
+                document.getElementById("studentRoll").textContent =
+                    "Roll Number: " +
+                    (student.college_roll_number || "Not available");
+
+                document.getElementById("studentId").textContent =
+                    student.id ?? "-";
+
+                document.getElementById("rollNumber").textContent =
+                    student.college_roll_number || "-";
+
+                document.getElementById("enrollment").textContent =
+                    student.enrollment_number || "-";
+
+                document.getElementById("studentEmail").textContent =
+                    student.email || "Not available";
+
+                document.getElementById("studentMobile").textContent =
+                    student.mobile || "Not available";
+
+                document.getElementById("academicClass").textContent =
+                    student.academic_class_id ?? "-";
+
+                document.getElementById("studentStatus").textContent =
+                    student.status || "UNKNOWN";
+
+                // Load student photo
+                const photo = document.getElementById("studentPhoto");
+
+                photo.onerror = function() {
+                    profileMessage.textContent =
+                        "Student photo could not be loaded.";
+                };
+
+                if (student.photo_url) {
+
+                    photo.src = student.photo_url;
+
+                } else {
+
+                    photo.removeAttribute("src");
+
+                    profileMessage.textContent =
+                        "No student photo available.";
+
+                }
+
+                // Show profile
+                loginCard.classList.add("hidden");
+                profileCard.style.display = "block";
+
+                if (student.photo_url) {
+                    profileMessage.textContent = "";
+                }
+
+            } catch (error) {
+
+                profileMessage.textContent =
+                    error.message || "Unable to load student profile.";
+
+            }
+
+        }
+
+        // Logout
+        logoutButton.addEventListener("click", async function() {
+
+            try {
+
+                const response = await fetch("/api/auth/logout", {
+                    method: "POST",
+                    credentials: "same-origin"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Logout failed.");
+                }
+
+                profileCard.style.display = "none";
+                loginCard.classList.remove("hidden");
+
+                loginForm.reset();
+
+                profileMessage.textContent = "";
+                loginMessage.textContent = "You have logged out successfully.";
+                loginMessage.classList.add("success-message");
+
+            } catch (error) {
+
+                profileMessage.textContent =
+                    error.message || "Unable to logout.";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
